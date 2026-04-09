@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FMLaaS - Federated Machine Learning as a Service</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="overlay-glow"></div>
+    <header>
+        <div class="logo">
+            <span class="gradient-text">FMLaaS</span> Simulator
+        </div>
+        <p class="subtitle">Decentralized, Privacy-Preserving AI Training</p>
+    </header>
+
+    <main class="dashboard">
+        <!-- Control Panel -->
+        <section class="card control-panel">
+            <h2><span class="icon">⌗</span> Simulation Control</h2>
+            
+            <div class="control-group">
+                <h3>1. Setup Environment</h3>
+                <div class="input-row">
+                    <label>Clients:</label>
+                    <input type="number" id="num-clients" value="4" min="2" max="20">
+                </div>
+                <div class="input-row">
+                    <label>Data Samples:</label>
+                    <input type="number" id="num-samples" value="2000" min="1000" max="10000">
+                </div>
+                <button id="btn-init" class="btn primary">Initialize System</button>
+            </div>
+
+            <div class="control-group disabled" id="training-group">
+                <h3>2. Model Aggregation (FedAvg)</h3>
+                <p>Distribute model to clients, train locally, mask weights, and aggregate.</p>
+                <div class="action-row">
+                    <button id="btn-train" class="btn secondary">Run Federated Round</button>
+                    <button id="btn-train-auto" class="btn auxiliary">Auto (x5)</button>
+                </div>
+            </div>
+            
+            <div id="status-message" class="status-box">Status: Waiting for Initialization...</div>
+        </section>
+
+        <!-- Visualization -->
+        <section class="card metrics-panel">
+            <h2><span class="icon">⟡</span> Global Model Metrics</h2>
+            <div class="metrics-grid">
+                <div class="metric-box">
+                    <h4>Current Version</h4>
+                    <div class="metric-value" id="val-version">v0</div>
+                </div>
+                <div class="metric-box">
+                    <h4>Global Accuracy</h4>
+                    <div class="metric-value" id="val-accuracy">--%</div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="accuracyChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Deployment Simulation -->
+        <section class="card deployment-panel">
+            <h2><span class="icon">⚡</span> Deployment / Inference</h2>
+            <p>Test the global model using the simulated API endpoint.</p>
+            <div class="deploy-controls">
+                <button id="btn-sample" class="btn outline disabled">Load Random Test Sample</button>
+                <button id="btn-predict" class="btn accent disabled">Predict with Global Model</button>
+            </div>
+            <div class="inference-data">
+                <div class="data-box">
+                    <label>Input Features (10 values)</label>
+                    <textarea id="input-features" readonly placeholder="Load a sample first..."></textarea>
+                    <div class="true-label" id="true-label-display">True Class: ?</div>
+                </div>
+                <div class="data-box result-box" id="result-box">
+                    <label>Prediction Result</label>
+                    <div class="pred-version" id="pred-version">Model Version: -</div>
+                    <div class="pred-class" id="pred-class">?</div>
+                    <div class="pred-prob" id="pred-prob">Probability: -</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
